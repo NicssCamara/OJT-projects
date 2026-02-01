@@ -3,7 +3,7 @@ import { supabase } from "./createClient";
 import InventoryList from "./screens/InventoryList";
 import AddCrop from "./screens/AddCrop";
 import UpdateCrop from "./screens/UpdateCrop";
-import siloLogo from "./assets/SiLO Logo.png";
+import siloLogo from "./assets/SiLO Logo Wordmark.png";
 
 /*
   App-level behavior:
@@ -91,15 +91,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex">
-        <aside className="w-64 bg-emerald-200 min-h-screen p-8">
+        <aside className="w-64 bg-[#8FD282] min-h-screen p-8">
           <div className="flex items-center gap-3 mb-8">
-            <img src={siloLogo} alt="SiLO" className="brand-logo h-10 w-10" />
+            <img src={siloLogo} alt="SiLO" className="brand-logo h-10 w-20" />
             <span className="sr-only">SiLO</span>
           </div>
 
-          <nav className="space-y-4 text-slate-700">
+          <nav className="space-y-4 text-white">
             <div className="p-3 rounded-lg">Dashboard</div>
-            <div className="p-3 rounded-lg bg-white shadow-sm font-medium">Crop Inventory</div>
+            <div className="p-3 rounded-lg bg-white shadow-sm text-green-700 font-medium">Crop Inventory</div>
             <div className="p-3 rounded-lg">Report</div>
             <div className="p-3 rounded-lg">Logout</div>
           </nav>
@@ -127,6 +127,14 @@ export default function App() {
               {view === "add" && (
                 <div>
                   <button onClick={() => setView("list")} className="text-sm text-slate-500 mb-4">← Back to inventory</button>
+
+                  <div className="mb-4">
+                    <div className="max-w-5xl mx-auto">
+                      <h2 className="text-2xl font-semibold">Add New Crop</h2>
+                      <p className="mt-1 text-sm text-slate-400">Add your latest harvests.</p>
+                    </div>
+                  </div>
+
                   <AddCrop
                     onCreate={handleCreateCrop}
                     onClose={() => setView("list")}
@@ -137,6 +145,14 @@ export default function App() {
               {view === "update" && selectedCrop && (
                 <div>
                   <button onClick={() => setView("list")} className="text-sm text-slate-500 mb-4">← Back to inventory</button>
+
+                  <div className="mb-4">
+                    <div className="max-w-5xl mx-auto">
+                      <h2 className="text-2xl font-semibold">Update Crop Stock</h2>
+                      <p className="mt-1 text-sm text-slate-400">Update your stocks.</p>
+                    </div>
+                  </div>
+
                   <UpdateCrop
                     crop={selectedCrop}
                     onUpdate={handleUpdateCrop}

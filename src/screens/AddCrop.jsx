@@ -41,22 +41,17 @@ export default function AddCrop({ onCreate, onClose }) {
 
   return (
     <div className="h-full flex flex-col">
-      <form onSubmit={submit} className="h-full flex flex-col justify-between bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-        <div>
-          <h3 className="text-lg font-semibold">Add New Crop</h3>
-          <p className="text-sm text-slate-400">Add your latest harvests.</p>
-        </div>
-
-        <div className="flex-1 overflow-auto mt-4">
-          <div className="grid grid-cols-2 gap-4">
-            <label className="flex flex-col text-sm">
+      <form onSubmit={submit} className="w-full max-w-5xl mx-auto flex flex-col justify-between bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="flex-1 overflow-auto mt-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="flex flex-col text-sm w-full">
               <span className="mb-2 text-slate-600">Crop Name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} className="input-base" placeholder="Enter crop name" />
+              <input value={name} onChange={(e) => setName(e.target.value)} className="input-base w-full" placeholder="Enter crop name" />
             </label>
 
-            <label className="flex flex-col text-sm">
+            <label className="flex flex-col text-sm w-full">
               <span className="mb-2 text-slate-600">Category</span>
-              <select value={category} onChange={(e) => setCategory(e.target.value)} className="input-base">
+              <select value={category} onChange={(e) => setCategory(e.target.value)} className="input-base w-full">
                 <option value="">Select category</option>
                 {CATEGORY_OPTIONS.map((o) => (
                   <option key={o} value={o}>{o}</option>
@@ -64,14 +59,14 @@ export default function AddCrop({ onCreate, onClose }) {
               </select>
             </label>
 
-            <label className="flex flex-col text-sm">
+            <label className="flex flex-col text-sm w-full">
               <span className="mb-2 text-slate-600">Quantity</span>
-              <input value={quantity} onChange={(e) => setQuantity(e.target.value)} type="number" min="0" className="input-base" placeholder="Enter quantity" />
+              <input value={quantity} onChange={(e) => setQuantity(e.target.value)} type="number" min="0" className="input-base w-full" placeholder="Enter quantity" />
             </label>
 
-            <label className="flex flex-col text-sm">
+            <label className="flex flex-col text-sm w-full">
               <span className="mb-2 text-slate-600">Unit</span>
-              <select value={unit} onChange={(e) => setUnit(e.target.value)} className="input-base">
+              <select value={unit} onChange={(e) => setUnit(e.target.value)} className="input-base w-full">
                 <option value="">Select unit</option>
                 {UNIT_OPTIONS.map((o) => (
                   <option key={o} value={o}>{o}</option>
@@ -79,9 +74,9 @@ export default function AddCrop({ onCreate, onClose }) {
               </select>
             </label>
 
-            <label className="flex flex-col col-span-2 text-sm">
+            <label className="flex flex-col sm:col-span-2 text-sm w-full">
               <span className="mb-2 text-slate-600">Storage Location</span>
-              <input value={storage} onChange={(e) => setStorage(e.target.value)} className="input-base" placeholder="Enter storage location" />
+              <input value={storage} onChange={(e) => setStorage(e.target.value)} className="input-base w-full" placeholder="Enter storage location" />
             </label>
           </div>
         </div>
